@@ -1,5 +1,16 @@
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $recaptcha_secret = '6LeDlakqAAAAAO_XxBU5muzAYnpwi0OcH4msx2Zy'; // Replace with your Secret Key
+    $recaptcha_response = $_POST['g-recaptcha-response'];
+
+    // Verify the token with Google
+    $response = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=$recaptcha_secret&response=$recaptcha_response");
+    $response_keys = json_decode($response, true);
+
+    if (!$response_keys['success'] || $response_keys['score'] < 0.5) {
+        die('CAPTCHA verification failed. Please try again.');
+    }
+
     $name = htmlspecialchars($_POST['name']);
     $email = htmlspecialchars($_POST['email']);
     $phone = trim($_POST['phone']);

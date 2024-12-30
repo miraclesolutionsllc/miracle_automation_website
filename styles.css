@@ -306,6 +306,32 @@ footer p {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+/* Image Container */
+.image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none; 
+    user-select: none; 
+}
+
+.image-container:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    z-index: 1; 
+    pointer-events: auto;
+}
+
 /* Solutions Section */
 #solutions {
     padding: 3rem 0;
@@ -318,12 +344,29 @@ footer p {
 }
 
 .solution-item {
+    display: block; /* Ensures the <a> behaves like a block container */
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 5px;
     padding: 1.5rem;
     text-align: center;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: inherit; 
+}
+
+.solution-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.solution-item:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    text-decoration: none; /* Ensure no underline appears on hover */
+    color: inherit; /* Prevent text color from changing on hover */
 }
 
 /* Testimonials Section */
@@ -479,4 +522,110 @@ blockquote {
     max-width: 150px;
     max-height: 100px;
     object-fit: contain;
+}
+
+#select-clients {
+    background-color: #eef3f9;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+#select-clients .note {
+    font-size: 1rem;
+    color: #555;
+    margin: 0.5rem 0 2rem 0;
+    font-style: italic;
+}
+
+#select-clients h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #00263E;
+}
+
+.client-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.client-logo {
+    max-width: 150px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.client-logo:hover {
+    transform: scale(1.1);
+}
+
+/* Services Section */
+#services {
+    padding: 3rem 0;
+    background-color: #eef3f9;
+    text-align: center;
+}
+
+#services h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #00263E;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.service-item {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.service-item video,
+.service-item img {
+    width: 100%;
+    height: auto;
+}
+
+.service-item h3 {
+    margin: 1rem 0;
+    font-size: 1.5rem;
+    color: #00485E;
+}
+
+.service-item p {
+    padding: 0 1rem 1.5rem;
+    font-size: 1rem;
+}
+
+/* Interactive Section */
+#interactive-call {
+    padding: 2rem 0;
+    background-color: #00485E;
+    color: #fff;
+    text-align: center;
+}
+
+#interactive-call h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+#interactive-call a {
+    color: #F7931E;
+    text-decoration: underline;
 }

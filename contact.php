@@ -7,6 +7,7 @@
     <title>Contact - Miracle Automation</title>
     <link rel="icon" type="image/x-icon" href="images/favicon_io/favicon.ico">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://www.google.com/recaptcha/api.js?render=6LeDlakqAAAAAGSwF6CdCwjmDTEzrYWkweeH0XNR"></script>
 </head>
 <body>
     <?php include 'includes/header.html'; ?>
@@ -40,8 +41,16 @@
                     <label for="message">Message:</label>
                     <textarea id="message" name="message" rows="20" required></textarea>
                 </div>
+                <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                 <button type="submit" class="btn-primary">Send Message</button>
             </form>
+            <script>
+                grecaptcha.ready(function() {
+                    grecaptcha.execute('6LeDlakqAAAAAGSwF6CdCwjmDTEzrYWkweeH0XNR', { action: 'submit' }).then(function(token) {
+                        document.getElementById('g-recaptcha-response').value = token;
+                    });
+                });
+            </script>
         </div>
     </section>
    
