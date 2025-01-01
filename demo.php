@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Request a demo - Miracle Automation</title>
     <link rel="icon" type="image/x-icon" href="images/favicon_io/favicon.ico">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <?php include 'includes/header.html'; ?>

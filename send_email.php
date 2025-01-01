@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Log the response from Google for debugging
     file_put_contents('log.txt', "Google reCAPTCHA Response:\n" . print_r($response_keys, true), FILE_APPEND);
 
-    if (!$response_keys['success'] || $response_keys['score'] < 0.5) {
+    if (!$response_keys['success'] || $response_keys['score'] < 0.25) {
         file_put_contents('log.txt', "Error: CAPTCHA verification failed.\n", FILE_APPEND);
         die('CAPTCHA verification failed. Please try again.');
     }

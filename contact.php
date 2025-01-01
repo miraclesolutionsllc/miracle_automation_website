@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Contact - Miracle Automation</title>
     <link rel="icon" type="image/x-icon" href="images/favicon_io/favicon.ico">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <script src="https://www.google.com/recaptcha/api.js?render=6LeDlakqAAAAAGSwF6CdCwjmDTEzrYWkweeH0XNR"></script>
 </head>
 <body>

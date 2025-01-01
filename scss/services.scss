@@ -1,0 +1,71 @@
+@use 'common';
+
+/* Services Section */
+#services {
+    padding: 3rem 0;
+    background-color: #eef3f9;
+    text-align: center;
+}
+
+#services h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #00263E;
+}
+
+.service-item {
+    /* position: relative; */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 20px; /* 5rem 2rem; */
+    color: white;
+    text-align: center;
+    /* margin: 1rem 0; */
+    /* border-radius: 10px; */
+    /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+    /* overflow: hidden; */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    /* min-height: 800px; */
+    /* height: auto; Allow the height to grow with content */
+    /* min-height: unset; Ensure the container grows as required */
+}
+
+
+.service-item ul, .service-item p {
+    max-width: 90%; /* Restrict width for readability */
+    margin: 0 auto; /* Center content horizontally */
+    padding: 1rem 0; /* Add spacing */
+}
+
+.service-item h3 {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    color: 00263E; /*#00485E; */
+}
+
+/* 
+.service-item p {
+    padding: 0 1rem 1.5rem;
+    font-size: 1rem;
+}
+
+.service-item ul {
+    text-align: left;
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+    color: #ddd;
+    max-width: 90%;
+    font-size: 1rem;
+} */
+
+.service-item ul li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.service-item ul li strong {
+    color: #fff;
+}
