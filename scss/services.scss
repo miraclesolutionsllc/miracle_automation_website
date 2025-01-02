@@ -5,12 +5,13 @@
     padding: 3rem 0;
     background-color: #eef3f9;
     text-align: center;
+    color: #00263E;
 }
 
 #services h2 {
     font-size: 2rem;
     margin-bottom: 1.5rem;
-    color: #00263E;
+    // color: #00263E;
 }
 
 .service-item {
@@ -19,8 +20,8 @@
     background-position: center;
     background-repeat: no-repeat;
     padding: 20px; /* 5rem 2rem; */
-    color: white;
-    text-align: center;
+    // color: #00263E;
+    text-align: left;
     /* margin: 1rem 0; */
     /* border-radius: 10px; */
     /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
@@ -33,6 +34,14 @@
     /* min-height: unset; Ensure the container grows as required */
 }
 
+.service-item img {
+    width: 60%; /* Width for all images */
+    height: 40%; /* Height for all images */
+    object-fit: cover; /* Ensures the image fits nicely in the specified dimensions */
+    display: block; /* Prevents inline alignment issues */
+    margin: 10px auto; /* Centers images and adds spacing */
+    background-color: #3a3838; /* Placeholder color before the image loads */
+}
 
 .service-item ul, .service-item p {
     max-width: 90%; /* Restrict width for readability */
@@ -43,15 +52,14 @@
 .service-item h3 {
     font-size: 1.5rem;
     margin: 1rem 0;
-    color: 00263E; /*#00485E; */
 }
-
-/* 
-.service-item p {
+ 
+.service-item p strong {
     padding: 0 1rem 1.5rem;
-    font-size: 1rem;
+    font-size: 1.2rem;
 }
 
+/*
 .service-item ul {
     text-align: left;
     padding-left: 1.5rem;
@@ -67,5 +75,5 @@
 }
 
 .service-item ul li strong {
-    color: #fff;
+    color: black;
 }

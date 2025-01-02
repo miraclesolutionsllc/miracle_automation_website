@@ -1,27 +1,5 @@
 @use 'common';
 
-nav ul {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-}
-
-nav ul li {
-    /* display: inline; */
-    margin: 0 1rem;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-size: 1rem;
-}
-
-nav ul li a:hover {
-    text-decoration: underline;
-}
-
 /* Video Background Section */
 #video-background {
     position: relative;
@@ -72,18 +50,6 @@ video {
 .overlay p {
     font-size: 1.5rem;
 }
-
-footer {
-    background-color: #00263E;
-    color: #fff;
-    text-align: center;
-    padding: 1rem 0;
-}
-
-footer p {
-    margin: 0;
-}
-
 
 /* Contact Section */
 .contact {
