@@ -12,6 +12,11 @@
 
 /* Header */
 header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Ensures it appears above other content */
     background: #333;
     color: white;
     padding: 0.5rem 2rem;
@@ -76,6 +81,33 @@ nav ul li a {
 
 nav ul li a:hover {
     text-decoration: underline;
+}
+
+
+/* Image Container */
+.image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none; 
+    user-select: none; 
+}
+
+.image-container:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    z-index: 1; 
+    pointer-events: auto;
 }
 
 /* Interactive Section */

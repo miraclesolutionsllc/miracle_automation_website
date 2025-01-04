@@ -219,32 +219,6 @@ video {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-/* Image Container */
-.image-container {
-    position: relative;
-    display: inline-block;
-}
-
-.image-container img {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none; 
-    user-select: none; 
-}
-
-.image-container:after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: transparent;
-    z-index: 1; 
-    pointer-events: auto;
-}
-
 /* Solutions Section */
 #solutions {
     padding: 3rem 0;
