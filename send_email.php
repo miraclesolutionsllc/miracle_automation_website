@@ -1,5 +1,33 @@
 <?php
+// Enable error reporting for debugging
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+// Log incoming POST data for debugging
+file_put_contents('log.txt', "POST Data:\n" . print_r($_POST, true), FILE_APPEND);
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $recaptcha_secret = '6LeDlakqAAAAAO_XxBU5muzAYnpwi0OcH4msx2Zy'; // Replace with your Secret Key
+    $recaptcha_response = $_POST['g-recaptcha-response'];
+
+    // Check if reCAPTCHA response exists
+    if (empty($recaptcha_response)) {
+        file_put_contents('log.txt', "Error: Missing g-recaptcha-response.\n", FILE_APPEND);
+        die('CAPTCHA response missing.');
+    }
+
+    // Verify the token with Google
+    $response = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=$recaptcha_secret&response=$recaptcha_response");
+    $response_keys = json_decode($response, true);
+
+    // Log the response from Google for debugging
+    file_put_contents('log.txt', "Google reCAPTCHA Response:\n" . print_r($response_keys, true), FILE_APPEND);
+
+    if (!$response_keys['success'] || $response_keys['score'] < 0.25) {
+        file_put_contents('log.txt', "Error: CAPTCHA verification failed.\n", FILE_APPEND);
+        die('CAPTCHA verification failed. Please try again.');
+    }
+
     $name = htmlspecialchars($_POST['name']);
     $email = htmlspecialchars($_POST['email']);
     $phone = trim($_POST['phone']);

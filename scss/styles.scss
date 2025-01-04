@@ -1,79 +1,4 @@
-/* General Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-} */
-
-/* Header */
-header {
-    background: #333;
-    color: white;
-    padding: 0.5rem 2rem;
-}
-
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-header h1 {
-    display: inline-block;
-    margin-right: 2rem;
-}
-
-/* Logo
-.logo img {
-    height: 50px;
-    width: auto;
-    margin-right: 1rem;
-    vertical-align: middle;
-} */
-
-/* Branding Section (Logo and Name) */
-.branding {
-    display: flex;
-    align-items: center;
-}
-
-.branding .logo img {
-    height: 50px;
-    margin-right: 1rem;
-}
-
-.branding h1 {
-    font-size: 1.5rem;
-    margin: 0;
-    color: white;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    margin: 0;
-    padding: 0;
-}
-
-nav ul li {
-    /* display: inline; */
-    margin: 0 1rem;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-size: 1rem;
-}
-
-nav ul li a:hover {
-    text-decoration: underline;
-}
+@use 'common';
 
 /* Video Background Section */
 #video-background {
@@ -125,18 +50,6 @@ video {
 .overlay p {
     font-size: 1.5rem;
 }
-
-footer {
-    background-color: #00263E;
-    color: #fff;
-    text-align: center;
-    padding: 1rem 0;
-}
-
-footer p {
-    margin: 0;
-}
-
 
 /* Contact Section */
 .contact {
@@ -318,12 +231,29 @@ footer p {
 }
 
 .solution-item {
+    display: block; /* Ensures the <a> behaves like a block container */
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 5px;
     padding: 1.5rem;
     text-align: center;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: inherit; 
+}
+
+.solution-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.solution-item:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    text-decoration: none; /* Ensure no underline appears on hover */
+    color: inherit; /* Prevent text color from changing on hover */
 }
 
 /* Testimonials Section */
@@ -480,3 +410,41 @@ blockquote {
     max-height: 100px;
     object-fit: contain;
 }
+
+#select-clients {
+    background-color: #eef3f9;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+#select-clients .note {
+    font-size: 1rem;
+    color: #555;
+    margin: 0.5rem 0 2rem 0;
+    font-style: italic;
+}
+
+#select-clients h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #00263E;
+}
+
+.client-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.client-logo {
+    max-width: 150px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.client-logo:hover {
+    transform: scale(1.1);
+}
+
