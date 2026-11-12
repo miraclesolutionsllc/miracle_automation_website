@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit;
     }
 
-    $to = "navodaya@miracleautomation.org";
+    $to = "connect@miracleautomation.org";
     $subject = "New Contact Form Submission";
     $body = "Name: $name\nEmail: $email\nIP: $ip_address\nPhone: $phone\nMessage:\n$message";
 
